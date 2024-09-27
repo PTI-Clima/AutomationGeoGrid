@@ -13,7 +13,7 @@ fi
 if [ ! -f $REPO_DIR/compose/.env ]
 then
     echo "compose/.env does not exist, exiting"
-    exit -1
+    exit 1
 fi
 
 docker compose --project-directory ${REPO_DIR}/compose --project-name geogrid $@
