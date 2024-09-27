@@ -69,23 +69,16 @@ x-airflow-common:
     # WARNING: Use _PIP_ADDITIONAL_REQUIREMENTS option ONLY for a quick checks
     # for other purpose (development, test and especially production usage) build/extend Airflow image.
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
-    AIRFLOW__EMAIL__EMAIL_BACKEND: airflow.utils.email.send_email_smtp
-    AIRFLOW__EMAIL__FROM_EMAIL: "LCSC <lcsc@csic.es>"
-    AIRFLOW__SMTP__SMTP_HOST: smtpin.csic.es
-    AIRFLOW__SMTP__SMTP_STARTTLS: TRUE
-    AIRFLOW__SMTP__SMTP_SSL: False
-    AIRFLOW__SMTP__SMTP_USER: csic_lcsc
-    AIRFLOW__SMTP__SMTP_PASSWORD: ${LCSC_EMAIL_PASS}
-    AIRFLOW__SMTP__SMTP_PORT: 587
-    AIRFLOW__SMTP__SMTP_MAIL_FROM: lcsc@csic.es
+  
+
   volumes:
-    - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    - ${REPO_FILES:-.}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
+    - ${AIRFLOW_PROJ_DIR:-.}/lib:/opt/airflow/lib
     - /var/run/docker.sock:/var/run/docker.sock
     - /tmp:/tmp
-    - genoma:/genoma
   user: "${AIRFLOW_UID:-50000}:0:${DOCKER_GID:-994}"
   group_add:
     - 994
@@ -299,5 +292,3 @@ services:
 
 volumes:
   postgres-db-volume:
-  genoma:
-    external: true

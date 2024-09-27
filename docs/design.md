@@ -22,3 +22,32 @@ Este repo contiene los ficheros necesarios para levantar el servicio en cualquie
 * Añadir scripts para:
   * Descargar el codido de git (sin tener que lanzar el dag)
   * Realizar el proceso sin dag (para facilitar la migracion a Drago/Trueno si fuera necesario)
+
+## Estrucutra de ficheros esperada
+```
+/
+├─ /home/user/
+│  ├─ AutomationGeoGrid/ <-- Este git
+│  │  ├─ compose/
+│  │  ├─ docker/
+│  │  ├─ dags/
+│  │  │  ├─ DataFlow.py
+│  │  │  ├─ GitDownload.py
+│  │  │  ├─ LogRotate.py
+│  │  ├─ scripts/
+│  │  ├─ README.md
+│  ├─ GeoGridAirflow
+│  │  ├─ logs/
+│  │  ├─ config/
+│  │  ├─ plugins/
+│  │  ├─ libs/
+│  │  │  ├─ data_flow/  <-- Git https://github.com/lcsc/data_flow.git
+│  ├─ ...
+├─ /media/data/geogrid/  
+│  ├─ config.yaml
+│  ├─ in/               <-- Ficheros entrada
+│  ├─ steps/
+│  │  ├─ qc/
+│  ├─ out/              <-- Ficheros de salida
+
+```
