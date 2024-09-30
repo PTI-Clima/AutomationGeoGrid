@@ -10,7 +10,7 @@ DEFAULT_REPO= "http://github.com/lcsc/data_flow"
 DEFAULT_REPO_BRANCH="dag-scripts"
 
 DEFAULT_CREDENTIALS="git_auth"
-OUTPUT_DIR="/opt/airflow/lib/data_flow"
+OUTPUT_DIR="/opt/airflow/libs/data_flow"
 
 with DAG(
     dag_id="git_lib_update",
