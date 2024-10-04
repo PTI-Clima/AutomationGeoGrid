@@ -23,3 +23,8 @@ mkdir -p ${AIRFLOW_PROJ_DIR}/logs
 mkdir -p ${AIRFLOW_PROJ_DIR}/config
 mkdir -p ${AIRFLOW_PROJ_DIR}/plugins
 mkdir -p ${AIRFLOW_PROJ_DIR}/libs
+sudo mkdir -p /media/data/geogrid/
+sudo chown $AIRFLOW_UID /media/data/geogrid/
+mkdir -p /media/data/geogrid/in
+mkdir -p /media/data/geogrid/steps
+mkdir -p /media/data/geogrid/out

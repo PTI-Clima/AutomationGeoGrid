@@ -70,8 +70,10 @@ x-airflow-common:
     # WARNING: Use _PIP_ADDITIONAL_REQUIREMENTS option ONLY for a quick checks
     # for other purpose (development, test and especially production usage) build/extend Airflow image.
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
+    DOCKER_VOLUME_PROJ_DIR: ${AIRFLOW_PROJ_DIR:-.}
+    DOCKER_VOLUME_MEDIA_DIR: ${MEDIA_FILES:-/media/data/geogrid}
+    DOCKER_VOLUME_REPO_DIR: ${REPO_FILES:-.}
   
-
   volumes:
     - ${REPO_FILES:-.}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
@@ -80,10 +82,12 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/libs:/opt/airflow/libs
     - /var/run/docker.sock:/var/run/docker.sock
     - /tmp:/tmp
+    - ${MEDIA_FILES:-/media/data/geogrid}:/media/data/geogrid/
   user: "${AIRFLOW_UID:-50000}:0:${DOCKER_GID:-994}"
   group_add:
     - 994
     - 2000
+    - $DOCKER_GID
   depends_on:
     &airflow-common-depends-on
     redis:

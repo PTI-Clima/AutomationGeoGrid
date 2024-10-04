@@ -12,9 +12,25 @@ from airflow.providers.docker.operators.docker import DockerOperator
 from airflow.operators.empty import EmptyOperator
 
 from docker.types import Mount
+import os
 
 #var = "tmax"
 #cores = 3
+
+REPO_FILES = os.environ.get('DOCKER_VOLUME_REPO_DIR')
+AIRFLOW_PROJ_DIR = os.environ.get('DOCKER_VOLUME_PROJ_DIR')
+MEDIA_FILES = os.environ.get('DOCKER_VOLUME_MEDIA_DIR')
+
+mounts=[
+    Mount(source=REPO_FILES+"/dags",target="/opt/airflow/dags", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/logs",target="/opt/airflow/logs", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/config",target="/opt/airflow/config", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/plugins",target="/opt/airflow/plugins", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs",target="/opt/airflow/libs", type="bind"),
+    Mount(source=MEDIA_FILES,target="/media/data/geogrid/", type="bind"),
+    Mount(source="/tmp",target="/tmp", type="bind")
+
+    ]
 
 with DAG(
     dag_id="data_flow",
@@ -24,19 +40,16 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet", "DESEMON"],
     params={
-        "var": Param("tmax", type="string"),
-        "cores": Param(3, type="integer", minimum=1)
+        "var": Param("tmax", type="string")
     }
 ) as dag:
     job_dataset = DockerOperator(
         task_id="dataset",
         image="lcsc-r-db:latest",
-        command="Rscript --vanilla /dags/dag_dataflow_script/R/dataset.R {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} ds",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -46,12 +59,10 @@ with DAG(
     job_station_selection = DockerOperator(
         task_id="station_selection",
         image="lcsc-r-db:latest",
-        command="Rscript --vanilla /dags/dag_dataflow_script/R/station_selection.R {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} st",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -61,12 +72,10 @@ with DAG(
     job_gap_filling = DockerOperator(
         task_id="gap_filling",
         image="lcsc-r-db:latest",
-        command="Rscript --vanilla /dags/dag_dataflow_script/R/gap_filling.R {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} gf",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -75,12 +84,10 @@ with DAG(
     
     job_homogenisation = DockerOperator(task_id="homogenisation",
         image="lcsc-r-db:latest",
-        command="Rscript --vanilla /dags/dag_dataflow_script/R/homogenisation.R {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} hg",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -89,12 +96,10 @@ with DAG(
     
     job_climatologies = DockerOperator(task_id="climatologies",
         image="lcsc-r-db:latest",
-        command="Rscript --vanilla /dags/dag_dataflow_script/R/climatologies.R {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} cl",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -103,13 +108,10 @@ with DAG(
 
     job_gridding = DockerOperator(task_id="gridding",
         image="lcsc-r-db:latest",
-        #command="Rscript --vanilla /dags/dag_dataflow_script/R/gridding.R {{ params.var }} {{ params.cores}}",
-        command="R --vanilla -e 'source(\"/dags/dag_dataflow_script/R/gridding2.R\");' --args {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} gr",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
@@ -131,13 +133,10 @@ with DAG(
 
     job_validation = DockerOperator(task_id="validation",
         image="lcsc-r-db:latest",
-        #command="Rscript --vanilla /dags/dag_dataflow_script/R/gridding.R {{ params.var }} {{ params.cores}}",
-        command="R --vanilla -e 'source(\"/dags/dag_dataflow_script/R/validation.R\");' --args {{ params.var }} {{ params.cores}}",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} va",
         #command="env",
-        mounts=[Mount(source="/opt/AirFlow/shared",target="/shared", type="bind"),
-                Mount(source="/opt/AirFlow/dags",target="/dags", type="bind"),
-                Mount(source="genoma",target="/genoma", type="volume")],
-        working_dir="/genoma/aemet-sc/data_flow/",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
