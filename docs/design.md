@@ -31,9 +31,9 @@ Este repo contiene los ficheros necesarios para levantar el servicio en cualquie
 │  │  ├─ compose/
 │  │  ├─ docker/
 │  │  ├─ dags/
-│  │  │  ├─ DataFlow.py
-│  │  │  ├─ GitDownload.py
-│  │  │  ├─ LogRotate.py
+│  │  │  ├─ DataFlow.py    <-- dag con el proceso
+│  │  │  ├─ GitDownload.py <-- dag para descargar las librerias
+│  │  │  ├─ LogRotate.py   <-- dag para limpiar los logs
 │  │  ├─ scripts/
 │  │  ├─ README.md
 │  ├─ GeoGridAirflow
@@ -51,3 +51,30 @@ Este repo contiene los ficheros necesarios para levantar el servicio en cualquie
 │  ├─ out/              <-- Ficheros de salida
 
 ```
+De una forma un poco mas grafica:
+
+![Componentes](./images/Architecture-objs.svg)
+
+## Procesos
+El objetivo de diseño es que el usuario deje los ficheros en la carpeta de entrada, se conecte a la pagina del airflow y desde ahi lance el proceso para una variable. Al cabo de un tiempo el dag haya terminado y deje en la carpeta out los grids generados.
+
+![Proceso](./images/Architecture-process.svg)
+
+Un poco más en detalle el dag `data_flow` utiliza la libreria descargada de (https://github.com/lcsc/data_flow.git) para ir leyendo los ficheros de entrada, guardar cada paso intermedio (`rds`, reportes, ...) en la carpeta steps y finalmente dejar los grids terminados en la carpeta out.
+
+Para poder actualizar el codigo del flujo se incluira tambien un dag `GitUpdate` para que el usuario pueda actualizarse la libreria. Aunque por defecto la VM se dejara con la version correcta.
+
+### Dudas
+Son dudas más referidas al dag
+* El Dag se ejecuta por variable ¿Convendria tener otro, que lance el dag con las diferentes variables?
+* Configurar el YAML
+* Configurar los pasos
+* Ubicacion de los reportes
+* Correos a enviar ¿?
+
+## Interaccion con otros procesos
+Este es el primer paso de otros procesos (Generacion de indices y de artefactos). Hemos decidido tener una VM para cada uno de estos pasos y la idea es replicar esta "arquitectura" en los tres y luego enlazarlos para hacer el flujo completo.
+
+![Tres sistemas](./images/Architecture-3sys.svg)
+
+En resumen es que la carpeta `out` de un paso, se enlace de alguna forma con la carpeta `in` del paso siguiente.

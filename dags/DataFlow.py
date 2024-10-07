@@ -80,6 +80,19 @@ with DAG(
         environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
         env_file="docker_operator.env"
     )
+
+    job_gap_filling_validation = DockerOperator(
+        task_id="gap_filling_validation",
+        image="lcsc-r-db:latest",
+        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} gf_validation",
+        #command="env",
+        mounts=mounts,
+        working_dir="/media/data/geogrid/",
+        auto_remove="success",
+        environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
+        env_file="docker_operator.env"
+    )
+
     # job_gap_filling =  EmptyOperator(task_id="gap_filling")
     
     job_homogenisation = DockerOperator(task_id="homogenisation",
@@ -131,7 +144,7 @@ with DAG(
     '''
     #job_gridding = EmptyOperator(task_id="gridding")
 
-    job_validation = DockerOperator(task_id="validation",
+    job_validation = DockerOperator(task_id="gridding_validation",
         image="lcsc-r-db:latest",
         command="Rscript --vanilla /opt/airflow/libs/data_flow/R/main.R {{ params.var }} va",
         #command="env",
@@ -146,3 +159,4 @@ with DAG(
     job_dataset >> job_station_selection >> job_gap_filling >> job_homogenisation >> job_climatologies
     job_climatologies >> job_gridding >> job_validation
 
+    job_gap_filling >> job_gap_filling_validation

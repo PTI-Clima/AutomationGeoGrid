@@ -1,0 +1,269 @@
+<mxfile host="65bd71144e">
+    <diagram id="AbT57do1TshVU7YWrMml" name="Objetos">
+        <mxGraphModel dx="1291" dy="605" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" value="AutomationGeoGrid VM" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="40" width="320" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="" style="group" vertex="1" connectable="0" parent="1">
+                    <mxGeometry x="70" y="100" width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="GitRepo" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="13">
+                    <mxGeometry width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" value="Airflow" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="13">
+                    <mxGeometry x="10" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="Scripts" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="13">
+                    <mxGeometry x="140" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="Dags" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="13">
+                    <mxGeometry x="10" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="Data_flow" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="13">
+                    <mxGeometry x="125" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="GitUpdate" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="13">
+                    <mxGeometry x="190" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="19" value="" style="group" vertex="1" connectable="0" parent="1">
+                    <mxGeometry x="50" y="380" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" value="/media/data/geogrid" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="19">
+                    <mxGeometry width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="15" value="in" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="19">
+                    <mxGeometry x="20" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" value="out" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="19">
+                    <mxGeometry x="190" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" value="steps" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="19">
+                    <mxGeometry x="105" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="20" value="libs" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="220" y="300" width="100" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="Process" id="AJvlFnNQVG0i0mDmcmG5">
+        <mxGraphModel dx="1097" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="rlSCewDZx116GOSRWXft-0"/>
+                <mxCell id="rlSCewDZx116GOSRWXft-1" parent="rlSCewDZx116GOSRWXft-0"/>
+                <mxCell id="rlSCewDZx116GOSRWXft-2" value="AutomationGeoGrid VM" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;" vertex="1" parent="rlSCewDZx116GOSRWXft-1">
+                    <mxGeometry x="40" y="40" width="480" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-3" value="" style="group" vertex="1" connectable="0" parent="rlSCewDZx116GOSRWXft-1">
+                    <mxGeometry x="70" y="110" width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-4" value="GitRepo" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-5" value="Airflow" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry x="10" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-6" value="Scripts" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry x="140" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-7" value="Dags" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry x="10" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-8" value="Data_flow" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry x="125" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-9" value="GitUpdate" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-3">
+                    <mxGeometry x="190" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-10" value="" style="group" vertex="1" connectable="0" parent="rlSCewDZx116GOSRWXft-1">
+                    <mxGeometry x="50" y="380" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-11" value="/media/data/geogrid" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="rlSCewDZx116GOSRWXft-10">
+                    <mxGeometry width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-12" value="in" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="rlSCewDZx116GOSRWXft-10">
+                    <mxGeometry x="20" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-13" value="out" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="rlSCewDZx116GOSRWXft-10">
+                    <mxGeometry x="190" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-14" value="steps" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="rlSCewDZx116GOSRWXft-10">
+                    <mxGeometry x="105" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="l8nfxxBRs0hhw-gJkE9l-0" style="edgeStyle=none;html=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="rlSCewDZx116GOSRWXft-1" source="rlSCewDZx116GOSRWXft-15" target="rlSCewDZx116GOSRWXft-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rlSCewDZx116GOSRWXft-15" value="libs" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="rlSCewDZx116GOSRWXft-1">
+                    <mxGeometry x="360" y="300" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="eu4P_5iyhoytOSqDlkro-0" style="edgeStyle=none;html=1;" edge="1" parent="rlSCewDZx116GOSRWXft-1" source="rlSCewDZx116GOSRWXft-9" target="rlSCewDZx116GOSRWXft-15">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eu4P_5iyhoytOSqDlkro-1" style="edgeStyle=none;html=1;" edge="1" parent="rlSCewDZx116GOSRWXft-1" source="rlSCewDZx116GOSRWXft-12" target="rlSCewDZx116GOSRWXft-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eu4P_5iyhoytOSqDlkro-2" style="edgeStyle=none;html=1;startArrow=classic;startFill=1;" edge="1" parent="rlSCewDZx116GOSRWXft-1" source="rlSCewDZx116GOSRWXft-8" target="rlSCewDZx116GOSRWXft-14">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eu4P_5iyhoytOSqDlkro-3" style="edgeStyle=none;html=1;entryX=0;entryY=0;entryDx=20;entryDy=0;entryPerimeter=0;" edge="1" parent="rlSCewDZx116GOSRWXft-1" source="rlSCewDZx116GOSRWXft-8" target="rlSCewDZx116GOSRWXft-13">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="3Sistemas" id="E_yD-t_eefcmpFRbKtSD">
+        <mxGraphModel dx="1688" dy="791" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-0"/>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-1" parent="pNgH5Wn0JgEzLAEFWTdl-0"/>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-2" value="AutomationGeoGrid VM" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="40" y="40" width="320" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-3" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="70" y="100" width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-4" value="GitRepo" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-5" value="Airflow" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry x="10" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-6" value="Scripts" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry x="140" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-7" value="Dags" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry x="10" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-8" value="Data_flow" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry x="125" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-9" value="GitUpdate" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-3">
+                    <mxGeometry x="190" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-10" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="50" y="380" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-11" value="/media/data/geogrid" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-10">
+                    <mxGeometry width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-12" value="in" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-10">
+                    <mxGeometry x="20" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-13" value="out" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-10">
+                    <mxGeometry x="190" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-14" value="steps" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-10">
+                    <mxGeometry x="105" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pNgH5Wn0JgEzLAEFWTdl-15" value="libs" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="220" y="300" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-0" value="IndexCreation VM" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="390" y="40" width="320" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-1" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="420" y="100" width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-2" value="GitRepo" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-3" value="Airflow" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry x="10" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-4" value="Scripts" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry x="140" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-5" value="Dags" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry x="10" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-6" value="Index_xxx" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry x="125" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-7" value="GitUpdate" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-1">
+                    <mxGeometry x="190" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-8" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="400" y="380" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-9" value="/media/data/indexes" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-8">
+                    <mxGeometry width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-10" value="in" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-8">
+                    <mxGeometry x="20" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-11" value="out" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-8">
+                    <mxGeometry x="190" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-12" value="steps" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-8">
+                    <mxGeometry x="105" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-13" value="libs" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="570" y="300" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-14" value="ArtifactGenerator VM" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="740" y="40" width="320" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-15" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="770" y="100" width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-16" value="GitRepo" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry width="260" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-17" value="Airflow" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry x="10" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-18" value="Scripts" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry x="140" y="40" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-19" value="Dags" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry x="10" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-20" value="gen_yyy" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry x="125" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-21" value="GitUpdate" style="shape=umlBoundary;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-15">
+                    <mxGeometry x="190" y="105" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-22" value="" style="group" vertex="1" connectable="0" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="750" y="380" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-23" value="/media/data/artifacts" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;verticalAlign=top;align=left;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-22">
+                    <mxGeometry width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-24" value="in" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-22">
+                    <mxGeometry x="20" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-25" value="out" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-22">
+                    <mxGeometry x="190" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-26" value="steps" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;" vertex="1" parent="Gah9KrnvCkjR8IaGoht3-22">
+                    <mxGeometry x="105" y="50" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-27" value="libs" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="920" y="300" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-28" style="edgeStyle=none;html=1;startArrow=none;startFill=0;" edge="1" parent="pNgH5Wn0JgEzLAEFWTdl-1" source="pNgH5Wn0JgEzLAEFWTdl-13" target="Gah9KrnvCkjR8IaGoht3-10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-29" style="edgeStyle=none;html=1;startArrow=none;startFill=0;" edge="1" parent="pNgH5Wn0JgEzLAEFWTdl-1" source="Gah9KrnvCkjR8IaGoht3-11" target="Gah9KrnvCkjR8IaGoht3-24">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-31" style="edgeStyle=none;html=1;startArrow=none;startFill=0;" edge="1" parent="pNgH5Wn0JgEzLAEFWTdl-1" source="Gah9KrnvCkjR8IaGoht3-30" target="pNgH5Wn0JgEzLAEFWTdl-12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-30" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="70" y="620" width="30" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-32" value="Publisher" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="pNgH5Wn0JgEzLAEFWTdl-1">
+                    <mxGeometry x="970" y="620" width="30" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Gah9KrnvCkjR8IaGoht3-33" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;startFill=0;" edge="1" parent="pNgH5Wn0JgEzLAEFWTdl-1" source="Gah9KrnvCkjR8IaGoht3-25" target="Gah9KrnvCkjR8IaGoht3-32">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
