@@ -18,7 +18,8 @@ Este repo contiene los ficheros necesarios para levantar el servicio en cualquie
 * Durante la instalacion del servicio habra que configurar las credenciales en el AirFlow
   * Email (notifiaciones) y Git (update del codigo)
   * Añadir scripts para facilitar
-* Dejaremos en Genoma un DataSet basico de pruebas
+* Dejaremos en nextcloud un DataSet basico de pruebas
+  * https://nextcloud.lcsc.csic.es/apps/files/files/163422?dir=/LCSC/DataFlow/AEMET_2
 * Añadir scripts para:
   * Descargar el codido de git (sin tener que lanzar el dag)
   * Realizar el proceso sin dag (para facilitar la migracion a Drago/Trueno si fuera necesario)
@@ -31,24 +32,41 @@ Este repo contiene los ficheros necesarios para levantar el servicio en cualquie
 │  │  ├─ compose/
 │  │  ├─ docker/
 │  │  ├─ dags/
-│  │  │  ├─ DataFlow.py    <-- dag con el proceso
+│  │  │  ├─ QualityControl.py    <-- dag con el QC (one var)
+│  │  │  ├─ QualityControlAllVars.py    <-- dag con el QC (lanza el otro)
+│  │  │  ├─ DataFlow.py    <-- dag con el proceso (one var)
+│  │  │  ├─ DataFlowAllVars.py    <-- dag con el proceso (lanza el otro)
 │  │  │  ├─ GitDownload.py <-- dag para descargar las librerias
 │  │  │  ├─ LogRotate.py   <-- dag para limpiar los logs
 │  │  ├─ scripts/
 │  │  ├─ README.md
-│  ├─ GeoGridAirflow
+│  ├─ GeoGridAirflow 
 │  │  ├─ logs/
 │  │  ├─ config/
 │  │  ├─ plugins/
 │  │  ├─ libs/
 │  │  │  ├─ data_flow/  <-- Git https://github.com/lcsc/data_flow.git
 │  ├─ ...
-├─ /media/data/geogrid/  
-│  ├─ config.yaml
-│  ├─ in/               <-- Ficheros entrada
-│  ├─ steps/
+├─ /media/data/quality_control/ **** 
+│  ├─ data_raw           <-- Ficheros entrada 
+│  ├─ data/
 │  │  ├─ qc/
 │  ├─ out/              <-- Ficheros de salida
+│  ├─ quality_control/  <-- Git https://github.com/lcsc/......
+│  ├─ R/    enlace a la carpeta R orginal
+
+├─ /media/data/geogrid/ **** 
+│  ├─ data_raw           <-- Ficheros entrada 
+│  ├─ data/
+│  │  ├─ qc/
+│  │  ├─ pp/
+│  │  ├─ gf/
+│  │  ├─ hs/
+│  │  ├─ cl/
+│  │  ├─ gr/
+│  ├─ out/              <-- Ficheros de salida
+│  ├─ data_flow/        <-- Git https://github.com/lcsc/data_flow.git
+│  ├─ quality_control/  <-- Git https://github.com/lcsc/......
 
 ```
 De una forma un poco mas grafica:
@@ -67,10 +85,24 @@ Para poder actualizar el codigo del flujo se incluira tambien un dag `GitUpdate`
 ### Dudas
 Son dudas más referidas al dag
 * El Dag se ejecuta por variable ¿Convendria tener otro, que lance el dag con las diferentes variables?
-* Configurar el YAML
+  * Si pero lo ultimo a hacer
+* Configurar el YAML 
+  * No, pero añadir parametro para trial
 * Configurar los pasos
+  * Param booleano para omitir validaciones 
 * Ubicacion de los reportes
+  * Se 
 * Correos a enviar ¿?
+  * En fallo
+  * Al final del todo
+* Control Versiones
+  * Ultimo paso del flujo copia ficheros rda  
+
+* Multihilo solo el griding (slots 128, matrices correlacion slot, el resto slot 1)
+  * Stand-by hasta tener un flujo incial
+
+* Doble ejecucion de una tarea, solo deberia procesar lo nuevo. (para reejecutar borrar su step)
+
 
 ## Interaccion con otros procesos
 Este es el primer paso de otros procesos (Generacion de indices y de artefactos). Hemos decidido tener una VM para cada uno de estos pasos y la idea es replicar esta "arquitectura" en los tres y luego enlazarlos para hacer el flujo completo.

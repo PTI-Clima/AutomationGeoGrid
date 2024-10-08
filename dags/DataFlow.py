@@ -41,6 +41,7 @@ with DAG(
     tags=["aemet", "DESEMON"],
     params={
         "var": Param("tmax", type="string")
+        # trial
     }
 ) as dag:
     job_dataset = DockerOperator(
@@ -160,3 +161,15 @@ with DAG(
     job_climatologies >> job_gridding >> job_validation
 
     job_gap_filling >> job_gap_filling_validation
+
+    job_export = EmptyOperator(task_id="export_ncdf")
+    job_backup = EmptyOperator(task_id="backup_rds")
+    job_export_bbdd = EmptyOperator(task_id="export_bbdd")
+    job_gridding >> job_export
+    job_gridding >> job_export_bbdd
+    job_gridding >> job_backup
+
+"""
+mirar para poner los pasos + exports + backup
+https://github.com/lcsc/data_flow/raw/nuevo_flujo/man/figures/diagram-3.jpg
+"""
