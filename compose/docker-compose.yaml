@@ -71,7 +71,7 @@ x-airflow-common:
     # for other purpose (development, test and especially production usage) build/extend Airflow image.
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
     DOCKER_VOLUME_PROJ_DIR: ${AIRFLOW_PROJ_DIR:-.}
-    DOCKER_VOLUME_MEDIA_DIR: ${MEDIA_FILES:-/media/data/geogrid}
+    DOCKER_VOLUME_MEDIA_DIR: ${MEDIA_FILES:-/media/data}
     DOCKER_VOLUME_REPO_DIR: ${REPO_FILES:-.}
   
   volumes:
@@ -82,7 +82,8 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/libs:/opt/airflow/libs
     - /var/run/docker.sock:/var/run/docker.sock
     - /tmp:/tmp
-    - ${MEDIA_FILES:-/media/data/geogrid}:/media/data/geogrid/
+    - ${MEDIA_FILES:-/media/data}/geogrid:/media/data/geogrid/
+    - ${MEDIA_FILES:-/media/data}/qualitycontrol:/media/data/qualitycontrol/
   user: "${AIRFLOW_UID:-50000}:0:${DOCKER_GID:-994}"
   group_add:
     - 994

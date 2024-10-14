@@ -24,3 +24,7 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="github::lcsc/ncartifactgenerator@${NCARTIFACTGENERATOR_BRANCH}" \
     Rinstall
+# Quality Control
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="pacman,tidyverse,Hmisc,ggpmisc,patchwork,config" \
+    Rinstall

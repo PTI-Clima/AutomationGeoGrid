@@ -22,4 +22,4 @@ echo AIRFLOW_PROJ_DIR=${USER_HOME}/GeoGridAirflow >> ${REPO_DIR}/compose/.env
 echo DOCKER_GID=$DOCKER_GID >> ${REPO_DIR}/compose/.env
 echo _PIP_ADDITIONAL_REQUIREMENTS=minio >> ${REPO_DIR}/compose/.env
 echo REPO_FILES=${REPO_DIR} >> ${REPO_DIR}/compose/.env
-echo MEDIA_FILES=/media/data/geogrid/ >> ${REPO_DIR}/compose/.env
+echo MEDIA_FILES=/media/data >> ${REPO_DIR}/compose/.env

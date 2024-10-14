@@ -27,7 +27,11 @@ mounts=[
     Mount(source=AIRFLOW_PROJ_DIR+"/config",target="/opt/airflow/config", type="bind"),
     Mount(source=AIRFLOW_PROJ_DIR+"/plugins",target="/opt/airflow/plugins", type="bind"),
     Mount(source=AIRFLOW_PROJ_DIR+"/libs",target="/opt/airflow/libs", type="bind"),
-    Mount(source=MEDIA_FILES+"../qualitycontrol",target="/media/data/qualitycontrol/", type="bind"),
+    Mount(source=MEDIA_FILES+"/qualitycontrol/data_raw",target="/media/data/qualitycontrol/data_raw", type="bind"),
+    Mount(source=MEDIA_FILES+"/qualitycontrol/data",target="/media/data/qualitycontrol/data", type="bind"),
+    Mount(source=MEDIA_FILES+"/qualitycontrol/out",target="/media/data/qualitycontrol/out", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow",target="/media/data/qualitycontrol/data_flow", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow/R",target="/media/data/qualitycontrol/R", type="bind"),
     Mount(source="/tmp",target="/tmp", type="bind")
 
     ]
@@ -40,23 +44,26 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet", "DESEMON"],
     params={
-        "var": Param("termo", type="string")
+        "var": Param("termo", type="string", title="Var type to process", enum=["termo","pluvio","canmaxpcp","humedad","presion","viento_1","viento_2","viento_3","insolacion","radiacion"]),
+        "trial": Param(False, type="boolean", title="Run in trial mode" )
         # trial
     }
 ) as dag:
     job_dataset = DockerOperator(
         task_id="qc",
-        image="lcsc-r-db:latest",
-        command="Rscript --vanilla /opt/airflow/libs/data_flow/R/qc_main.R {{ params.var }}",
+        image="lcsc-r-dataflow:latest",
+        command="Rscript --vanilla ./R/qc_main.R {{ params.var }}",
         #command="env",
         mounts=mounts,
         working_dir="/media/data/qualitycontrol/",
         auto_remove="success",
-        environment={"DAG_ROOT_PATH":"/dags/dag_dataflow_script/"},
+        environment={"DAG_ROOT_PATH":REPO_FILES+"/dags"},
         env_file="docker_operator.env"
     )
     
+
     '''
+    #docker with default params
     docker run -it --rm \
     -v /opt/AirFlow/shared:/shared \
     -v /opt/AirFlow/dags:/dags \

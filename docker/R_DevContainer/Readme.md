@@ -18,10 +18,10 @@ docker build . -t lcsc-r[:version] \
 Ejemplo de valores por defecto
 
 ```
-docker build . -t lcsc-r
+docker build . -t lcsc-r-dataflow
 
 # Or 
-docker build . -t lcsc-r:latest \
+docker build . -t lcsc-r-dataflow:latest \
  --build-arg VARIANT=4.3 \
  --build-arg BASE_IMAGE=tidyverse \
  --build-arg HDF5_BRANCH=chunk_functions \
