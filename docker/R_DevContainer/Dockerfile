@@ -26,5 +26,9 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     Rinstall
 # Quality Control
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
-    PACKAGES="pacman,tidyverse,Hmisc,ggpmisc,patchwork,config" \
+    PACKAGES="pacman,tidyverse,Hmisc,ggpmisc,patchwork,config,argparser" \
+    Rinstall
+# Main process
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="Rfast,chron,snowfall,rnaturalearth,terra,sf,gstat,ncdf4,rnaturalearthdata,reshape" \
     Rinstall

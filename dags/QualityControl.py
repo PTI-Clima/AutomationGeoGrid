@@ -10,6 +10,7 @@ from airflow.models.param import Param
 from airflow.operators.bash import BashOperator
 from airflow.providers.docker.operators.docker import DockerOperator
 from airflow.operators.empty import EmptyOperator
+from airflow.decorators import task
 
 from docker.types import Mount
 import os
@@ -33,7 +34,6 @@ mounts=[
     Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow",target="/media/data/qualitycontrol/data_flow", type="bind"),
     Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow/R",target="/media/data/qualitycontrol/R", type="bind"),
     Mount(source="/tmp",target="/tmp", type="bind")
-
     ]
 
 with DAG(
@@ -45,14 +45,15 @@ with DAG(
     tags=["aemet", "DESEMON"],
     params={
         "var": Param("termo", type="string", title="Var type to process", enum=["termo","pluvio","canmaxpcp","humedad","presion","viento_1","viento_2","viento_3","insolacion","radiacion"]),
-        "trial": Param(False, type="boolean", title="Run in trial mode" )
+        "trial": Param(False, type="boolean", title="Run in trial mode" ),
+        "version": Param(True, type="boolean", title="Create Version" ),
         # trial
     }
 ) as dag:
-    job_dataset = DockerOperator(
+    job_qc = DockerOperator(
         task_id="qc",
         image="lcsc-r-dataflow:latest",
-        command="Rscript --vanilla ./R/qc_main.R {{ params.var }}",
+        command="Rscript --vanilla ./R/qc_main.R {{ '--trial' if params.trial }} {{ params.var }}",
         #command="env",
         mounts=mounts,
         working_dir="/media/data/qualitycontrol/",
@@ -61,17 +62,9 @@ with DAG(
         env_file="docker_operator.env"
     )
     
+    @task 
+    def version(params: dict):
+        print (f"Version: {params['version']}")
+        
+    job_qc >> version()
 
-    '''
-    #docker with default params
-    docker run -it --rm \
-    -v /opt/AirFlow/shared:/shared \
-    -v /opt/AirFlow/dags:/dags \
-    -v genoma:/genoma \
-    -e DAG_ROOT_PATH="/dags/dag_dataflow_script/" \
-    -w /genoma/aemet-sc/data_flow/ \
-    --env-file /opt/AirFlow/dags/docker_operator.env \
-    lcsc-r-db:latest \
-    R --vanilla --verbose -e 'source("/dags/dag_dataflow_script/R/gridding2.R");' --args tmax 3
-    '''
-    
