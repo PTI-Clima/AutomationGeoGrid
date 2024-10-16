@@ -8,7 +8,7 @@ ARG NCARTIFACTGENERATOR_BRANCH=master
 
 COPY *.sh /usr/local/bin/Rinstall
 
-RUN apt update && apt install -y patch libhdf5-dev
+RUN apt update && apt install -y patch libhdf5-dev libgsl-dev
 
 RUN pwd && mkdir /tmp/hdf5r && cd /tmp/hdf5r && \
     curl https://github.com/HDFGroup/hdf5/releases/download/hdf5-1_14_1-2/hdf5-1_14_1-2-ubuntu-2204.tar.gz -OL && \
@@ -30,5 +30,9 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     Rinstall
 # Main process
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
-    PACKAGES="Rfast,chron,snowfall,rnaturalearth,terra,sf,gstat,ncdf4,rnaturalearthdata,reshape" \
+    PACKAGES="RcppZiggurat" \
+    Rinstall
+
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="Rfast,RcppArmadillo,chron,snowfall,rnaturalearth,terra,sf,gstat,ncdf4,rnaturalearthdata,reshape" \
     Rinstall

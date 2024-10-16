@@ -14,6 +14,7 @@ from airflow.decorators import task
 
 from docker.types import Mount
 import os
+from lcsc_common.yaml import readYaml
 
 #var = "tmax"
 #cores = 3
@@ -21,6 +22,8 @@ import os
 REPO_FILES = os.environ.get('DOCKER_VOLUME_REPO_DIR')
 AIRFLOW_PROJ_DIR = os.environ.get('DOCKER_VOLUME_PROJ_DIR')
 MEDIA_FILES = os.environ.get('DOCKER_VOLUME_MEDIA_DIR')
+QC_YAML_PATH="/opt/airflow/libs/data_flow/R"
+QC_YAML_FILE="qc_config.yml"
 
 mounts=[
     Mount(source=REPO_FILES+"/dags",target="/opt/airflow/dags", type="bind"),
@@ -36,6 +39,17 @@ mounts=[
     Mount(source="/tmp",target="/tmp", type="bind")
     ]
 
+def getVars():
+    ret= ["termo","pluvio","canmaxpcp","humedad","presion","viento_1","viento_2","viento_3","insolacion","radiacion"]
+    if os.path.exists(QC_YAML_PATH+"/"+QC_YAML_FILE):
+        data = readYaml(QC_YAML_FILE,QC_YAML_PATH)
+        ret =[]
+        for var in data:
+            if(var == 'default'): continue
+            ret.append(var)
+
+    return ret
+
 with DAG(
     dag_id="quality_control",
     schedule=None,
@@ -44,7 +58,7 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet", "DESEMON"],
     params={
-        "var": Param("termo", type="string", title="Var type to process", enum=["termo","pluvio","canmaxpcp","humedad","presion","viento_1","viento_2","viento_3","insolacion","radiacion"]),
+        "var": Param("termo", type="string", title="Var type to process", enum=getVars()),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
         # trial

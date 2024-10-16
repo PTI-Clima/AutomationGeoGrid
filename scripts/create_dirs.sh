@@ -26,8 +26,8 @@ mkdir -p ${AIRFLOW_PROJ_DIR}/libs
 
 sudo mkdir -p /media/data/geogrid/
 sudo chown $AIRFLOW_UID /media/data/geogrid/
-mkdir -p /media/data/geogrid/in
-mkdir -p /media/data/geogrid/steps
+mkdir -p /media/data/geogrid/data_raw
+mkdir -p /media/data/geogrid/data
 mkdir -p /media/data/geogrid/out
 
 sudo mkdir -p /media/data/qualitycontrol/
