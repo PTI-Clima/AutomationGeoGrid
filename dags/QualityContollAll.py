@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import datetime
+
+import pendulum
+
+from airflow.models.dag import DAG
+from airflow.models.param import Param
+from airflow.operators.bash import BashOperator
+from airflow.providers.docker.operators.docker import DockerOperator
+from airflow.operators.empty import EmptyOperator
+from airflow.decorators import task
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.utils.trigger_rule import TriggerRule
+
+from docker.types import Mount
+import os
+from lcsc_common.yaml import readYaml
+from lcsc_common.qc_helper import getQcVars,getQcMounts,REPO_FILES
+
+mounts=getQcMounts()
+
+with DAG(
+    dag_id="quality_control_all",
+    schedule=None,
+    start_date=pendulum.datetime(2024, 3, 1, tz="UTC"),
+    catchup=False,
+    #dagrun_timeout=datetime.timedelta(minutes=60),
+    tags=["aemet", "DESEMON"],
+    params={
+        "trial": Param(False, type="boolean", title="Run in trial mode" ),
+        "version": Param(True, type="boolean", title="Create Version" ),
+        # trial
+    },
+    render_template_as_native_obj=True,
+    max_active_runs=1,
+    max_active_tasks=5
+) as dag:
+    
+    
+    @task (trigger_rule=TriggerRule.ALL_DONE)
+    def version(params: dict):
+        print (f"Version: {params['version']}")
+    
+    job_version=version()
+    jobs = {}
+    
+    vars = getQcVars()
+    for var in vars:
+        # job= TriggerDagRunOperator(
+        #     task_id="launch_"+var,
+        #     trigger_dag_id="quality_control",
+        #     trigger_run_id=var+"_{{ run_id }}",
+        #     conf = {"var":var, "trial": "{{ params.trial}}","version":False},
+        #     wait_for_completion=True,
+        #     trigger_rule=TriggerRule.ALL_DONE
+        # )
+
+        job =  DockerOperator(
+            task_id="qc_"+var,
+            image="lcsc-r-dataflow:latest",
+            command="Rscript --vanilla ./R/qc_main.R {{ '--trial' if params.trial }} "+var,
+            mounts=mounts,
+            working_dir="/media/data/qualitycontrol/",
+            auto_remove="success",
+            environment={"DAG_ROOT_PATH":REPO_FILES+"/dags"},
+            env_file="docker_operator.env",
+            trigger_rule=TriggerRule.ALL_DONE
+        )
+        if not (var=='viento_1' or var=='viento_2'):
+            job >> job_version
+        jobs.update({var:job})
+    
+    jobs["viento_1"]>>jobs["viento_2"]>>jobs["viento_3"]

@@ -48,9 +48,9 @@ steps = {'pp':{'name':"Pre-Procesing",'slots':1},
     'gr_valid':{'name':'Gridding Validation','slots':1}
 }
 # Steps in order
-linearSteps=['pp', 'gf', 'hg', 'cl', 'gr', 'nc']
+linearSteps=['pp', 'gf', 'hg', 'gr', 'nc']
 # Validation Steps (validation:parent)
-validations={'gf_valid':'gf', 'gr_valid':'gr'}
+validations={'gf_valid':'pp', 'gr_valid':'hg','cl':'hg'}
 
 def getVars():
     ret= ['tmax', 'tmin', 'pr', 'hr', 'hr2', 'inso', 'p', 'p2', 'ssrd', 'ws', 'ws2', 'wmax', 'wd', 'wmaxd']
