@@ -32,7 +32,7 @@ with DAG(
         "version": Param(True, type="boolean", title="Create Version" ),
         # trial
     },
-    render_template_as_native_obj=True,
+    #render_template_as_native_obj=True,
     max_active_runs=1,
     max_active_tasks=5
 ) as dag:
