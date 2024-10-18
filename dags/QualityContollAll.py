@@ -38,11 +38,13 @@ with DAG(
 ) as dag:
     
     
-    @task (trigger_rule=TriggerRule.ALL_DONE)
-    def version(params: dict):
-        print (f"Version: {params['version']}")
+    job_version = BashOperator(task_id="version_task",
+        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh ",
+        env={"QC_VERSION_EXECUTE":"{{ params.version }}"},
+        trigger_rule=TriggerRule.ALL_DONE
+    )
     
-    job_version=version()
+    
     jobs = {}
     
     vars = getQcVars()

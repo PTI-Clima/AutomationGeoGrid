@@ -10,6 +10,7 @@ from airflow.operators.bash import BashOperator
 from airflow.providers.docker.operators.docker import DockerOperator
 from airflow.operators.empty import EmptyOperator
 from airflow.decorators import task
+from airflow.utils.trigger_rule import TriggerRule
 
 import os
 from lcsc_common.yaml import readYaml
@@ -47,9 +48,11 @@ with DAG(
         env_file="docker_operator.env"
     )
     
-    @task 
-    def version(params: dict):
-        print (f"Version: {params['version']}")
+    version = BashOperator(task_id="version_task",
+        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh ",
+        env={"QC_VERSION_EXECUTE":"{{ params.version }}"},
+        trigger_rule=TriggerRule.ALL_DONE
+    )
         
-    job_qc >> version()
+    job_qc >> version
 
