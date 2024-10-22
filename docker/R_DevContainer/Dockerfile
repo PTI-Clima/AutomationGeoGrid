@@ -36,3 +36,8 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="Rfast,RcppArmadillo,chron,snowfall,rnaturalearth,terra,sf,gstat,ncdf4,rnaturalearthdata,reshape" \
     Rinstall
+
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="ymlthis,dplyr,tidyr,ggplot2,gridExtra,caret,knitr,hydroGOF,kableExtra" \
+    Rinstall
+    
