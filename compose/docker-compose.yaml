@@ -296,5 +296,31 @@ services:
       airflow-init:
         condition: service_completed_successfully
 
+  web-server:
+    image: nginx:alpine
+    ports:
+       - 8081:80
+    restart: unless-stopped
+    #user: "${AIRFLOW_UID:-50000}:0:${DOCKER_GID:-994}"
+    group_add:
+      - 994
+      - 2000
+      - $DOCKER_GID
+    environment:
+      UID: ${AIRFLOW_UID:-50000}
+      GID: ${AIRFLOW_UID:-50000}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        deluser nginx
+        addgroup -g $${GID} -S nginx
+        adduser -S -D -H -u $${UID} -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx
+        /docker-entrypoint.sh nginx -g 'daemon off;'
+    volumes:
+      - ${MEDIA_FILES:-/media/data}/geogrid:/usr/share/nginx/html/geogrid/
+      - ${MEDIA_FILES:-/media/data}/qualitycontrol:/usr/share/nginx/html/qualitycontrol/
+      - ./default.conf:/etc/nginx/conf.d/default.conf
+
 volumes:
   postgres-db-volume:
