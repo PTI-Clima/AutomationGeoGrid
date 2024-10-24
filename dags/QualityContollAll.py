@@ -61,7 +61,7 @@ with DAG(
         job =  DockerOperator(
             task_id="qc_"+var,
             image="lcsc-r-dataflow:latest",
-            command="Rscript --vanilla ./R/qc_main.R {{ '--trial' if params.trial }} "+var,
+            command="Rscript --vanilla ./R/main.R {{ '--trial' if params.trial }} "+var,
             mounts=mounts,
             working_dir="/media/data/qualitycontrol/",
             auto_remove="success",

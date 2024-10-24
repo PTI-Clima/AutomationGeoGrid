@@ -29,8 +29,8 @@ docker run -it --rm \
     -v ${MEDIA_FILES}/qualitycontrol/data_raw:/media/data/qualitycontrol/data_raw \
     -v ${MEDIA_FILES}/qualitycontrol/data:/media/data/qualitycontrol/data \
     -v ${MEDIA_FILES}/qualitycontrol/out:/media/data/qualitycontrol/out \
-    -v ${AIRFLOW_PROJ_DIR}/libs/data_flow:/media/data/qualitycontrol/data_flow \
-    -v ${AIRFLOW_PROJ_DIR}/libs/data_flow/R:/media/data/qualitycontrol/R \
+    -v ${AIRFLOW_PROJ_DIR}/libs/quality_control:/media/data/qualitycontrol/quality_control \
+    -v ${AIRFLOW_PROJ_DIR}/libs/quality_control/R:/media/data/qualitycontrol/R \
     -v /tmp:/tmp \
     -e DAG_ROOT_PATH=${REPO_FILES}/dags \
     -w /media/data/qualitycontrol/ \

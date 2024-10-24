@@ -17,8 +17,8 @@ qc_mounts=[
     Mount(source=MEDIA_FILES+"/qualitycontrol/data_raw",target="/media/data/qualitycontrol/data_raw", type="bind"),
     Mount(source=MEDIA_FILES+"/qualitycontrol/data",target="/media/data/qualitycontrol/data", type="bind"),
     Mount(source=MEDIA_FILES+"/qualitycontrol/out",target="/media/data/qualitycontrol/out", type="bind"),
-    Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow",target="/media/data/qualitycontrol/data_flow", type="bind"),
-    Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow/R",target="/media/data/qualitycontrol/R", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs/quality_control",target="/media/data/qualitycontrol/quality_control", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs/quality_control/R",target="/media/data/qualitycontrol/R", type="bind"),
     Mount(source="/tmp",target="/tmp", type="bind")
     ]
 

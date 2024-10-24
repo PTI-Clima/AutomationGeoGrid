@@ -9,7 +9,8 @@ fi
 if [ ! ${QC_VERSION_EXECUTE^^} == "TRUE" ];
 then
     echo "Ommiting..."
-    exit 0 
+    # mark as skiped
+    exit 99 
 fi
 
 QC_DATA_RAW_DIR=/media/data/qualitycontrol/data_raw
