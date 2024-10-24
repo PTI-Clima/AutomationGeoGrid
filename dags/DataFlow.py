@@ -11,6 +11,7 @@ from airflow.operators.bash import BashOperator
 from airflow.providers.docker.operators.docker import DockerOperator
 from airflow.operators.empty import EmptyOperator
 from airflow.decorators import task
+from airflow.utils.trigger_rule import TriggerRule
 
 from docker.types import Mount
 import os
@@ -108,10 +109,11 @@ with DAG(
             mounts=mounts,
             working_dir="/media/data/geogrid/",
             auto_remove="success",
-            environment={"DF_EXECUTE":getCondition(step,steps[step])},
+            environment={"DF_EXECUTE":getCondition(step,steps[step]),"MC_CORES":getCpu(step,steps[step])},
             env_file="docker_operator.env",
-            cpus=getCpu(step,steps[step]),
+            cpus=getCpu(step,steps[step]), # https://www.jottr.org/2022/12/05/avoid-detectcores/
             mem_limit=getMem(step,steps[step]),
+            skip_on_exit_code=99 # mismo codigo que para el BashOperator
         )
         jobs.update({step:job})
     # job_dataset = EmptyOperator(task_id="dataset")
@@ -119,12 +121,15 @@ with DAG(
     for i in range(len(linearSteps)-1):
         jobs[linearSteps[i]]>>jobs[linearSteps[i+1]]
 
+    version = BashOperator(task_id="version_task",
+        bash_command="/opt/airflow/dags/lcsc_common/df_backup.sh ",
+        env={"DF_VERSION_EXECUTE":"{{ params.version }}"},
+        trigger_rule=TriggerRule.ALL_DONE
+    )
+
     for validation in validations:
         jobs[validations[validation]]>>jobs[validation]
+        jobs[validation] >> version
 
-    @task 
-    def version(params: dict):
-        print (f"Version: {params['version']}")
-        
-    jobs[linearSteps[-1]] >> version()
+    jobs[linearSteps[-1]] >> version
 

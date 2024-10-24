@@ -9,7 +9,8 @@ fi
 if [ ! ${DF_EXECUTE^^} == "TRUE" ];
 then
     echo "Ommiting..."
-    exit 0 
+    # mark as skiped
+    exit 99 
 fi
 
 echo RScript $@
