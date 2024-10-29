@@ -57,7 +57,7 @@ def getCondition(p_name,p_data):
 steps = {'pp':{'name':"Pre-Procesing",'slots':128,'cpu':16.0,'mem':'64g'},
     'gf':{'name':'Gap Filling'},
     'hg':{'name':'Homogeneisation'},
-    'cl':{'name':'Climatologies'},
+    #'cl':{'name':'Climatologies'},
     'gr':{'name':'Gridding','slots':128,'cpu':16.0,'mem':'64g','cond':'{{ params.gridding }}'},
     'gf_valid':{'name':'Gap Filling Validation','cond':'{{ params.main_process and params.validation }}'},
     'gr_valid':{'name':'Gridding Validation','cond':'{{ params.gridding and params.validation }}'}
@@ -65,7 +65,9 @@ steps = {'pp':{'name':"Pre-Procesing",'slots':128,'cpu':16.0,'mem':'64g'},
 # Steps in order
 linearSteps=['pp', 'gf', 'hg', 'gr']
 # Validation Steps (validation:parent)
-validations={'gf_valid':'pp', 'gr_valid':'hg','cl':'hg'}
+validations={'gf_valid':'pp', 'gr_valid':'hg',
+#'cl':'hg'
+}
 
 def getVars():
     ret= ['tmax', 'tmin', 'pr', 'hr', 'hr2', 'inso', 'p', 'p2', 'ssrd', 'ws', 'ws2', 'wmax', 'wd', 'wmaxd']
@@ -104,7 +106,7 @@ with DAG(
             task_display_name=steps[step]['name'],
             pool_slots=getSlots(step,steps[step]),
             image="lcsc-r-dataflow:latest",
-            command="/opt/airflow/dags/lcsc_common/Rscript_cond.sh --vanilla /opt/airflow/libs/data_flow/R/main.R {{ '--trial' if params.trial }} {{ params.var }} -p "+step,
+            command="/opt/airflow/dags/lcsc_common/Rscript_cond.sh --vanilla /opt/airflow/libs/data_flow/R/main.R {{ '--trial' if params.trial }} {{ params.var }} -p "+step+" -c "+str(getCpu(step,steps[step])),
             #command="env",
             mounts=mounts,
             working_dir="/media/data/geogrid/",
@@ -113,7 +115,8 @@ with DAG(
             env_file="docker_operator.env",
             cpus=getCpu(step,steps[step]), # https://www.jottr.org/2022/12/05/avoid-detectcores/
             mem_limit=getMem(step,steps[step]),
-            skip_on_exit_code=99 # mismo codigo que para el BashOperator
+            skip_on_exit_code=99, # mismo codigo que para el BashOperator
+            trigger_rule=TriggerRule.NONE_FAILED
         )
         jobs.update({step:job})
     # job_dataset = EmptyOperator(task_id="dataset")
