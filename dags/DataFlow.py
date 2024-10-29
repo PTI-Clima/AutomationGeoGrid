@@ -13,6 +13,8 @@ from airflow.operators.empty import EmptyOperator
 from airflow.decorators import task
 from airflow.utils.trigger_rule import TriggerRule
 
+from lcsc_common.df_helper import getDfVars
+
 from docker.types import Mount
 import os
 
@@ -49,16 +51,16 @@ def getCpu(p_name,p_data):
 def getMem(p_name,p_data):
     return getVarData(p_data,"mem","32g")
 def getSlots(p_name,p_data):
-    return getVarData(p_data,"slots",1)
+    return getVarData(p_data,"slots",10) #by default 10 slots
 def getCondition(p_name,p_data):
     return getVarData(p_data,"cond","{{ params.main_process }}")
 
 # Steps configuration (names)
-steps = {'pp':{'name':"Pre-Procesing",'slots':128,'cpu':16.0,'mem':'64g'},
+steps = {'pp':{'name':"Pre-Procesing",'slots':120,'cpu':16.0,'mem':'64g'}, # open 8 slots
     'gf':{'name':'Gap Filling'},
     'hg':{'name':'Homogeneisation'},
     #'cl':{'name':'Climatologies'},
-    'gr':{'name':'Gridding','slots':128,'cpu':16.0,'mem':'64g','cond':'{{ params.gridding }}'},
+    'gr':{'name':'Gridding','slots':120,'cpu':16.0,'mem':'64g','cond':'{{ params.gridding }}'},
     'gf_valid':{'name':'Gap Filling Validation','cond':'{{ params.main_process and params.validation }}'},
     'gr_valid':{'name':'Gridding Validation','cond':'{{ params.gridding and params.validation }}'}
 }
@@ -69,17 +71,6 @@ validations={'gf_valid':'pp', 'gr_valid':'hg',
 #'cl':'hg'
 }
 
-def getVars():
-    ret= ['tmax', 'tmin', 'pr', 'hr', 'hr2', 'inso', 'p', 'p2', 'ssrd', 'ws', 'ws2', 'wmax', 'wd', 'wmaxd']
-    if os.path.exists(YAML_PATH+"/"+YAML_FILE):
-        data = readYaml(YAML_FILE,YAML_PATH)
-        ret =[]
-        for var in data:
-            if(var == 'default'): continue
-            ret.append(var)
-
-    return ret
-
 with DAG(
     dag_id="data_flow",
     schedule=None,
@@ -88,7 +79,7 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet"],
     params={
-        "var": Param("tmax", type="string", enum=getVars()),
+        "var": Param("tmax", type="string", enum=getDfVars()),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
         "main_process":Param(True, type="boolean", title="Run Main Process (all but gridding)" ),
