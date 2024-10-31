@@ -82,10 +82,11 @@ with DAG(
         "src":Param("NO",type="string",enum=getDfSrc(),title="Fetch Data"),
         "var": Param("tmax", type="string", enum=getDfVars()),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
-        "version": Param(True, type="boolean", title="Create Version" ),
         "main_process":Param(True, type="boolean", title="Run Main Process (all but gridding)" ),
         "gridding":Param(True, type="boolean", title="Run Gridding Process" ),
         "validation":Param(True, type="boolean", title="Run Validation Process" ),
+        "version": Param(True, type="boolean", title="Create Version" ),
+        "version_tag":Param(" ", type="string", title="Version Tag"),
         # trial
     }
 ) as dag:
@@ -118,7 +119,7 @@ with DAG(
         jobs[linearSteps[i]]>>jobs[linearSteps[i+1]]
 
     version = BashOperator(task_id="version_task",
-        bash_command="/opt/airflow/dags/lcsc_common/df_backup.sh ",
+        bash_command="/opt/airflow/dags/lcsc_common/df_backup.sh {{params.version_tag}}",
         env={"DF_VERSION_EXECUTE":"{{ params.version }}"},
         trigger_rule=TriggerRule.ALL_DONE
     )

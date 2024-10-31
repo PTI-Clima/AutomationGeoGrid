@@ -32,6 +32,7 @@ with DAG(
         "var": Param("termo", type="string", title="Var type to process", enum=getQcVars()),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
+        "version_tag":Param(" ", type="string", title="Version Tag"),
         # trial
     },
     max_active_runs=5
@@ -49,7 +50,7 @@ with DAG(
     )
     
     version = BashOperator(task_id="version_task",
-        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh ",
+        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh {{params.version_tag}}",
         env={"QC_VERSION_EXECUTE":"{{ params.version }}"},
         trigger_rule=TriggerRule.ALL_DONE
     )

@@ -22,6 +22,11 @@ GRD_SELECTOR=${QC_DATA_RAW_DIR}/grd*.rda
 
 
 CODE=$(date +"%Y%m%d-%H%M%S")
+
+if [ $# -eq 1 ]; then
+    CODE=${CODE}-$1
+fi
+
 QC_VER_DIR=${QC_VERSIONS_DIR}/data-${CODE}
 
 

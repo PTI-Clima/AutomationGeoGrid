@@ -23,6 +23,10 @@ DF_VERSIONS_DIR=/media/data/geogrid/data-old
 
 
 CODE=$(date +"%Y%m%d-%H%M%S")
+if [ $# -eq 1 ]; then
+    CODE=${CODE}-$1
+fi
+
 DF_VER_DIR=${DF_VERSIONS_DIR}/data-${CODE}
 
 

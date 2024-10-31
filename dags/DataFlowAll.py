@@ -31,10 +31,11 @@ with DAG(
     params={
         "src":Param("NO",type="string",enum=getDfSrc(),title="Fetch Data"),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
-        "version": Param(True, type="boolean", title="Create Version" ),
         "main_process":Param(True, type="boolean", title="Run Main Process (all but gridding)" ),
         "gridding":Param(True, type="boolean", title="Run Gridding Process" ),
         "validation":Param(True, type="boolean", title="Run Validation Process" ),
+        "version": Param(True, type="boolean", title="Create Version" ),
+        "version_tag":Param(" ", type="string", title="Version Tag"),
         # trial
     },
     render_template_as_native_obj=True,
@@ -46,7 +47,7 @@ with DAG(
 
 
     version = BashOperator(task_id="version_task",
-        bash_command="{{ '/opt/airflow/dags/lcsc_common/df_backup.sh'}}",
+        bash_command="{{ '/opt/airflow/dags/lcsc_common/df_backup.sh'}}  {{params.version_tag}}",
         env={"DF_VERSION_EXECUTE":"\"{{ params.version|string }}\""},
         trigger_rule=TriggerRule.ALL_DONE
     )

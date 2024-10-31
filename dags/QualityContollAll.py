@@ -30,6 +30,7 @@ with DAG(
     params={
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
+        "version_tag":Param(" ", type="string", title="Version Tag" ),
         # trial
     },
     #render_template_as_native_obj=True,
@@ -39,7 +40,7 @@ with DAG(
     
     
     job_version = BashOperator(task_id="version_task",
-        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh ",
+        bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh {{params.version_tag}}",
         env={"QC_VERSION_EXECUTE":"{{ params.version }}"},
         trigger_rule=TriggerRule.ALL_DONE
     )
