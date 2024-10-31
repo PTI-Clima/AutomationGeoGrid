@@ -13,7 +13,7 @@ from airflow.operators.empty import EmptyOperator
 from airflow.decorators import task
 from airflow.utils.trigger_rule import TriggerRule
 
-from lcsc_common.df_helper import getDfVars
+from lcsc_common.df_helper import getDfVars, getDfSrc
 
 from docker.types import Mount
 import os
@@ -79,6 +79,7 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet"],
     params={
+        "src":Param("NO",type="string",enum=getDfSrc(),title="Fetch Data"),
         "var": Param("tmax", type="string", enum=getDfVars()),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
@@ -107,7 +108,8 @@ with DAG(
             cpus=getCpu(step,steps[step]), # https://www.jottr.org/2022/12/05/avoid-detectcores/
             mem_limit=getMem(step,steps[step]),
             skip_on_exit_code=99, # mismo codigo que para el BashOperator
-            trigger_rule=TriggerRule.NONE_FAILED
+            trigger_rule=TriggerRule.NONE_FAILED,
+            user=os.getuid()
         )
         jobs.update({step:job})
     # job_dataset = EmptyOperator(task_id="dataset")
@@ -126,4 +128,10 @@ with DAG(
         jobs[validation] >> version
 
     jobs[linearSteps[-1]] >> version
+
+    fetch = BashOperator(task_id="fetch_data_task",
+        bash_command="/opt/airflow/dags/lcsc_common/df_data.sh ",
+        env={"DF_SOURCE":"{{ params.src }}"}
+    )
+    fetch >> jobs[linearSteps[0]]
 

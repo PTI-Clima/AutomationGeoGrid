@@ -8,6 +8,8 @@ MEDIA_FILES = os.environ.get('DOCKER_VOLUME_MEDIA_DIR')
 YAML_PATH="/opt/airflow/libs/data_flow/R"
 YAML_FILE="config.yml"
 
+DF_VERSIONS_DIR="/media/data/geogrid/data-old"
+
 
 def getDfVars():
     ret= ['tmax', 'tmin', 'pr', 'hr', 'hr2', 'inso', 'p', 'p2', 'ssrd', 'ws', 'ws2', 'wmax', 'wd', 'wmaxd']
@@ -18,4 +20,13 @@ def getDfVars():
             if(var == 'default'): continue
             ret.append(var)
 
+    return ret
+
+def getDfSrc():
+    ret=['NO','QC']
+    if os.path.exists(DF_VERSIONS_DIR):
+        for d in os.listdir(DF_VERSIONS_DIR):
+            dd=DF_VERSIONS_DIR+"/"+d
+            if os.path.isdir(dd):
+                ret.append(dd)
     return ret

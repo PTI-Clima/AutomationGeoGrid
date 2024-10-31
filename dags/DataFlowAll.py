@@ -18,7 +18,7 @@ from docker.types import Mount
 import os
 
 from lcsc_common.yaml import readYaml
-from lcsc_common.df_helper import getDfVars
+from lcsc_common.df_helper import getDfVars, getDfSrc
 
 
 with DAG(
@@ -29,6 +29,7 @@ with DAG(
     #dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["aemet"],
     params={
+        "src":Param("NO",type="string",enum=getDfSrc(),title="Fetch Data"),
         "trial": Param(False, type="boolean", title="Run in trial mode" ),
         "version": Param(True, type="boolean", title="Create Version" ),
         "main_process":Param(True, type="boolean", title="Run Main Process (all but gridding)" ),
@@ -49,6 +50,11 @@ with DAG(
         env={"DF_VERSION_EXECUTE":"{{ params.version }}"},
         trigger_rule=TriggerRule.ALL_DONE
     )
+
+    fetch = BashOperator(task_id="fetch_data_task",
+        bash_command="/opt/airflow/dags/lcsc_common/df_data.sh ",
+        env={"DF_SOURCE":"{{ params.src }}"}
+    )
    
     vars = getDfVars()
     for var in vars:
@@ -59,14 +65,17 @@ with DAG(
             conf = {
                 "var":var, 
                 "trial": "{{ params.trial}}",
-                "version":False,
+                "version":False, # Do our version
+                "src":"NO",      # Do our Fetch Data
                 "main_process":"{{ params.main_process}}",
                 "gridding":"{{ params.gridding}}",
                 "validation":"{{ params.validation}}"
+
                 },
             wait_for_completion=True,
             trigger_rule=TriggerRule.ALL_DONE
         )
+        fetch >> job
         job >> version
         jobs.update({var:job})
     
