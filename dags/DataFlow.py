@@ -130,7 +130,7 @@ with DAG(
     jobs[linearSteps[-1]] >> version
 
     fetch = BashOperator(task_id="fetch_data_task",
-        bash_command="/opt/airflow/dags/lcsc_common/df_data.sh ",
+        bash_command="{{ '/opt/airflow/dags/lcsc_common/df_data.sh'}}",
         env={"DF_SOURCE":"{{ params.src }}"}
     )
     fetch >> jobs[linearSteps[0]]

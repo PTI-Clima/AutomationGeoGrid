@@ -46,8 +46,8 @@ with DAG(
 
 
     version = BashOperator(task_id="version_task",
-        bash_command="/opt/airflow/dags/lcsc_common/df_backup.sh ",
-        env={"DF_VERSION_EXECUTE":"{{ params.version }}"},
+        bash_command="{{ '/opt/airflow/dags/lcsc_common/df_backup.sh'}}",
+        env={"DF_VERSION_EXECUTE":"\"{{ params.version|string }}\""},
         trigger_rule=TriggerRule.ALL_DONE
     )
 
