@@ -46,7 +46,8 @@ with DAG(
         working_dir="/media/data/qualitycontrol/",
         auto_remove="success",
         environment={"DAG_ROOT_PATH":REPO_FILES+"/dags"},
-        env_file="docker_operator.env"
+        env_file="docker_operator.env",
+        user=os.getuid()
     )
     
     version = BashOperator(task_id="version_task",

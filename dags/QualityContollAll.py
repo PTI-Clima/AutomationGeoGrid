@@ -68,7 +68,8 @@ with DAG(
             auto_remove="success",
             environment={"DAG_ROOT_PATH":REPO_FILES+"/dags"},
             env_file="docker_operator.env",
-            trigger_rule=TriggerRule.ALL_DONE
+            trigger_rule=TriggerRule.ALL_DONE,
+            user=os.getuid()
         )
         if not (var=='viento_1' or var=='viento_2'):
             job >> job_version
