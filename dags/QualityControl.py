@@ -16,11 +16,42 @@ import os
 from lcsc_common.yaml import readYaml
 from lcsc_common.qc_helper import getQcVars,getQcMounts,REPO_FILES
 
+from airflow.utils.email import send_email
+
 #var = "tmax"
 #cores = 3
 
 mounts = getQcMounts()
 
+def send_status_email(context):
+    task_status = context['task_instance'].current_state()
+
+    subject = f"Airflow Task- {context['task_instance'].task_id}: {task_status}"
+    body = f"<html> <head> <body><br>  Hi App Support Team <br> The task <b> {context['task_instance'].task_id} </b> finished with status: <b>{task_status}</b> <br><br> Task execution date: {context['execution_date']} <br> <p>Log URL: {context['task_instance'].log_url} <br> Regards<br> Dev Team </p></body> </head> </html>"
+    
+    to_email = ["dvilas@eead.csic.es"]  # Replace with the primary recipient email address
+
+    send_email(to=to_email, subject=subject, html_content=body, conn_id="email_cfg")
+
+def send_failure_status_email(context):
+    #task_status = context['task_instance'].current_state()
+    task_instance = context['task_instance']
+    task_status = task_instance.current_state()
+    
+    subject = f"Airflow Task- {context['task_instance'].task_id}: {task_status}"
+    body = f"<html> <head> <body><br>  Hi App Support Team <br> The task <b> {context['task_instance'].task_id} </b> finished with status: <b>{task_status}</b> <br><br> Task execution date: {context['execution_date']} <br> <p>Log URL: {context['task_instance'].log_url}<br><br> NOTE: Kindly resolve the error so as the UPSTREAM tasks can run, until then it's blocked. <br><br> Regards<br> Dev Team</p></body> </head> </html>"
+    
+    to_email = ["dvilas@csic.es"]  # Replace with the primary recipient email address
+
+    send_email(to=to_email, subject=subject, html_content=body, conn_id="email_cfg")
+
+
+default_args = {
+    'on_success_callback': send_status_email,
+    'on_failure_callback': send_failure_status_email,
+
+}
+# https://pawankg.medium.com/enhancing-airflow-task-monitoring-with-email-notifications-869062fb6c60
 with DAG(
     dag_id="quality_control",
     schedule=None,
@@ -35,7 +66,8 @@ with DAG(
         "version_tag":Param(" ", type="string", title="Version Tag"),
         # trial
     },
-    max_active_runs=5
+    max_active_runs=5,
+    default_args=default_args,
 ) as dag:
     job_qc = DockerOperator(
         task_id="qc",

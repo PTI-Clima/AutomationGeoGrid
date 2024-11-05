@@ -73,6 +73,12 @@ x-airflow-common:
     DOCKER_VOLUME_PROJ_DIR: ${AIRFLOW_PROJ_DIR:-.}
     DOCKER_VOLUME_MEDIA_DIR: ${MEDIA_FILES:-/media/data}
     DOCKER_VOLUME_REPO_DIR: ${REPO_FILES:-.}
+    AIRFLOW__SMTP__SMTP_STARTTLS: True
+    AIRFLOW__SMTP__SMTP_SSL: False
+    AIRFLOW__SMTP__SMTP_PORT: 587
+    AIRFLOW__EMAIL__EMAIL_BACKEND: airflow.utils.email.send_email_smtp
+    AIRFLOW__SMTP__SMTP_HOST: smtpin.csic.es
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: lcsc@csic.es
   
   volumes:
     - ${REPO_FILES:-.}/dags:/opt/airflow/dags
