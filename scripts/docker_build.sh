@@ -25,3 +25,7 @@ docker build ${REPO_DIR}/docker/R_DevContainer -t lcsc-r-dataflow:latest \
  --build-arg BASE_IMAGE=tidyverse \
  --build-arg HDF5_BRANCH=chunk_functions \
  --build-arg NCARTIFACTGENERATOR_BRANCH=master
+
+docker rmi apache/airflow-git:2.10.2-python3.9
+
+docker build ${REPO_FILES}/docker/airflow-git -t apache/airflow-git:2.10.2-python3.9
