@@ -52,6 +52,7 @@ x-airflow-common:
   image: ${AIRFLOW_IMAGE_NAME:-apache/airflow-git:2.10.2-python3.9}
   build: ${REPO_FILES}/docker/airflow-git
   # build: .
+  env_file: .env
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor
@@ -140,7 +141,7 @@ services:
     ports:
       - "8080:8080"
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      test: ["CMD", "sh","-c", "curl --fail $${AIRFLOW__WEBSERVER__BASE_URL:-http://localhost:8080}/health"]
       interval: 30s
       timeout: 10s
       retries: 5
