@@ -328,6 +328,6 @@ services:
       - ${MEDIA_FILES:-/media/data}/geogrid:/usr/share/nginx/html/geogrid/
       - ${MEDIA_FILES:-/media/data}/qualitycontrol:/usr/share/nginx/html/qualitycontrol/
       - ./default.conf:/etc/nginx/conf.d/default.conf
-
+      - ./files.html:/usr/share/nginx/html/index.html
 volumes:
   postgres-db-volume:

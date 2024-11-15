@@ -34,5 +34,6 @@ docker run -it --rm \
     -v /tmp:/tmp \
     -e DAG_ROOT_PATH=${REPO_FILES}/dags \
     -w /media/data/qualitycontrol/ \
+    -u ${AIRFLOW_UID} \
     --env-file ${REPO_FILES}/dags/docker_operator.env \
     lcsc-r-dataflow:latest bash
