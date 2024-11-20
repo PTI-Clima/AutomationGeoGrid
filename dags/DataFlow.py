@@ -110,7 +110,8 @@ with DAG(
             mem_limit=getMem(step,steps[step]),
             skip_on_exit_code=99, # mismo codigo que para el BashOperator
             trigger_rule=TriggerRule.NONE_FAILED,
-            user=os.getuid()
+            user=os.getuid(),
+            container_name="{{ params.var }}-"+step
         )
         jobs.update({step:job})
     # job_dataset = EmptyOperator(task_id="dataset")
