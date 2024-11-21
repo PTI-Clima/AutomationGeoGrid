@@ -36,4 +36,11 @@ docker run -it --rm \
     -w /media/data/geogrid/ \
     -u ${AIRFLOW_UID} \
     --env-file ${REPO_FILES}/dags/docker_operator.env \
+    -m 64g \
+    -c 16 \
     lcsc-r-dataflow:latest bash
+
+
+# docker run -it --rm -m 64gb -c 16 lcsc-r-dataflow:latest bash
+# apt install pv
+# head -c 100G /dev/zero | pv -L 1000m | tail > /dev/null
