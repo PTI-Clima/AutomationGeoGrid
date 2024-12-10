@@ -1,4 +1,4 @@
-# Repositorio de Datos WebArtifact - Versiones anteriores
+# Repositorio de Datos GeoGrid - Versiones anteriores
 Directorio con las versiones guardadas como histórico. Como parámetro del
 proceso, o DAG, se puede indicar que se guarde una versión al final del mismo.
 En este caso se creará una copia tal cual del directorio `../data` en esta 

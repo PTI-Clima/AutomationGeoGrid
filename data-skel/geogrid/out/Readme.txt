@@ -1,5 +1,7 @@
-# Repositorio de Datos WebArtifact - Carpeta de Salida
+# Repositorio de Datos GeoGrid - Carpeta de Salida
 Directorio de Salida del proceso con los datos que van al siguiente proceso.
-En este caso los visores. A simple vista será una copia del directorio de
-trabajo (`../data/`), pero los ficheros que no necesitan los visores no se
-habrán copiado, en caso de haberlos.
+En este caso son los procesos de generacion de indices y el proceso de 
+generacion de Artefactos web.
+
+Los ficheros que estaran en esta carpeta son los .nc con los grids de cada
+variable.
