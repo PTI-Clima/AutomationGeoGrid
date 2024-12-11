@@ -26,10 +26,10 @@ mkdir -p ${AIRFLOW_PROJ_DIR}/libs
 
 sudo mkdir -p /media/data/geogrid/
 sudo cp -av ./data-skel/geogrid/* /media/data/geogrid/.
-sudo chown $AIRFLOW_UID /media/data/geogrid/
+sudo chown $AIRFLOW_UID -R /media/data/geogrid
 
 
 
 sudo mkdir -p /media/data/qualitycontrol/
 sudo cp -av ./data-skel/qualitycontrol/* /media/data/qualitycontrol/.
-sudo chown $AIRFLOW_UID -R /media/data/qualitycontrol/
+sudo chown $AIRFLOW_UID -R /media/data/qualitycontrol
