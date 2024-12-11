@@ -1,11 +1,12 @@
 # Repositorio de Datos Geo Grid
 
-Esta es la carpeta repositorio del proceso de generación de los Artefactos Web
-de los servicios climáticos.
+Esta es la carpeta repositorio del proceso de generación de los grids de las
+diferentes variables usadas por los servicios climáticos.
 
-Este proceso lee los grids generados anteriormente, tanto las variables
-observadas como los indicies calculados a partir de dichas variables, para
-generar los ficheros que necesita el visor web HTML/JavaScript.
+EL objetivo de este proceso es leer los datos ya procesados por el control de
+calidad y generar mapas o grids para cada variable. Este proceso consta de
+varios pasos que deben ser ejecutados secuencialmente para cada una de las
+variables.
 
 La estructura de ficheros es la siguiente:
 

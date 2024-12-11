@@ -1,24 +1,23 @@
-# Repositorio de Datos WebArtifact
+# Repositorio de Datos Quality Control
 
-Esta es la carpeta repositorio del proceso de generación de los Artefactos Web
-de los servicios climáticos.
+Esta es la carpeta repositorio del proceso del control de calidad de los datos
+crudos recibidos para construir los diferentes servicios climaticos.
 
-Este proceso lee los grids generados anteriormente, tanto las variables
-observadas como los indicies calculados a partir de dichas variables, para
-generar los ficheros que necesita el visor web HTML/JavaScript.
+Se parte de los datos en CSV y se procesan segun su tipo, Termicos, 
+Pluviometricos, ... Generando ficheros RData e informes para cada variable
+procesada.
 
 La estructura de ficheros es la siguiente:
 
 ```
-/.../webartifacts   <-- Raíz
-│  ├─ data_raw        <-- Ficheros de entrada 
+/.../qualitycontrol   <-- Raíz
+│  ├─ data_raw        <-- Ficheros de entrada (CSV)
 │  ├─ data/           <-- Directorio de Trabajo
-│  │  ├─ etm/           <-- Artefactos de Extreme Temperature Monitor
-│  │  │  ├─ times.json    <-- Metadatos necesarios por el visor
-│  │  │  ├─ ...           <-- Resto de ficheros
-│  │  ├─ epm/           <-- Artefactos de Extreme Precipitation Monitor
-│  │  │  ├─ ...           <-- Ficheros de epm
-│  │  ├─ ../            <-- Resto de visores
+│  │  ├─ qc/           <-- Resultado del control de calidad
+│  │  │  ├─TMAX.RData    <-- Fichero RData con la variable TMAX
+│  │  │  ├─TMAX.html     <-- Reporte de la variable TMAX
+│  │  │  ├─..._reports/  <-- Carpeta con ficheros del reporte
+│  │  │  ├─ ...           <-- Resto de Variables
 |  ├─ data-old/       <-- Versiones anteriores
 │  │  ├─ data-YYYYMMDD-HHMMSS     <-- Versión sin tag
 │  │  ├─ data-YYYYMMDD-HHMMSS-TAG <-- Versión con tag
@@ -29,33 +28,27 @@ El repositorio consta de 4 partes, "Datos de entrada", "Directorio de trabajo",
 "Copias versionadas" y "Datos de salida".
 
 ## Datos de Entrada
-En "Datos de entrada" o ".../webartifacts/data_raw/" deben estar los 
-ficheros de salida tanto del data_flow como de los índices. El dag, tiene una 
-opción para copiarlos automáticamente si están las carpetas disponibles en la 
-máquina (ya sea físicamente o montada por NFS)
+En "Datos de entrada" o ".../qualitycontrol/data_raw/" deben estar los 
+ficheros CVS. Deben copiarse a mano. Se recomienda usar una carpeta compartida
+por NFS o similar.
 
 ## Directorio de Trabajo
-La carpeta ".../webartifacts/data_raw/" es la carpeta que va a ir siendo
+La carpeta ".../qualitycontrol/data_raw/" es la carpeta que va a ir siendo
 modificada por el proceso, por lo que se puede considerar viva. Una vez
 finalizado el proceso contendra toda la información generada por el proceso.
 
-Para cada visor se creará una carpeta con su acrónimo/identificador y el dag va
-a generar los ficheros que el visor necesario, por defecto será una carpeta nc
-y un fichero "JSON". El fichero "JSON" contendra Metadatos de los NC
-necesarios para visualizar correctamente los datos. La carpeta nc tendrá los nc
-transformados en el formato correcto para que las lecturas espaciales y
-temporales sean rápidas.
+Para cada variable se creara un fichero RData con la informacion procesable en 
+R y un reporte HTML con el resumen de dicha variable. Si es necesario se creara
+tambien una carpeta con todos los ficheros que el reporte necesite.
 
 ## Copias Versionadas
 Dentro de los parámetros del dag se permite crear versiones tras una ejeccucion
 exitosa. Y opcionalmente añadirle una etiqueta o TAG. Cada versión será una
 copia exacta (`cp -a ...`) de la carpeta data en el momento de la ejecución.
 Al nombre de esta nueva carpeta copiada se añadirá la fecha, hora y, si se ha 
-parametrizado así, un TAG. Se guardarán en la carpeta ".../webartifacts/data-old/"
+parametrizado así, un TAG. Se guardarán en la carpeta ".../qualitycontrol/data-old/"
 
 ## Carpeta de salida.
-Un parte del paso de versionado es crear la carpeta ".../webartifacts/out". 
-En ella se guardarán los ficheros que necesitan pasos posteriores, en este caso
-los visores. No es una copia directa de la carpeta de trabajo, el proceso puede
-generar otros ficheros que el visor no necesite. Estos ficheros no serán 
-copiados.
+Un parte del paso de versionado es crear la carpeta ".../qualitycontrol/out". 
+En ella se guardarán los ficheros que necesitan pasos posteriores. Solo se
+copiaran los ficheros .RData, uno por cada tipo de dato.

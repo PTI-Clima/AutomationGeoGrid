@@ -1,41 +1,30 @@
-# Repositorio de Datos WebArtifact - Directorio de Trabajo
-En esta carpeta es la usada por el proceso de generación de artefactos Web
-como directorio de trabajo. Mientras este en activo el proceso irá modificando
-esta carpeta y sus ficheros. Una vez terminado será el último resultado del
-mismo.
+# Repositorio de Datos Quality Control - Directorio de Trabajo
+En esta carpeta es la usada por el proceso de control de calidad como directorio
+de trabajo. Mientras este en activo el proceso irá modificando esta carpeta y 
+sus ficheros. Una vez terminado será el último resultado del mismo.
 
-Para cada visor existirá una carpeta con su acrónimo o identificador conteniendo
-los artefactos (ficheros) necesarios para su ejeccucion. Existira un fichero
-JSON con los metadatos necesarios para usar las diferentes series que contienen
-los NC. Y una carpeta con los datasets de dichas series.
+Para cada variable se creara un fichero RData con la informacion procesable en 
+R y un reporte HTML con el resumen de dicha variable. Si es necesario se creara
+tambien una carpeta con todos los ficheros que el reporte necesite.
 
 La estructura de ficheros esperada es:
 ```
 /.../webartifacts   <-- Raíz
 │  ├─ data/           <-- Directorio de Trabajo
-│  │  ├─ etm/           <-- Artefactos de Extreme Temperature Monitor
-│  │  │  ├─ times.json    <-- Metadatos necesarios por el visor
-│  │  │  ├─ ...           <-- Resto de ficheros
-│  │  ├─ epm/           <-- Artefactos de Extreme Precipitation Monitor
-│  │  │  ├─ ...           <-- Ficheros de epm
-│  │  ├─ ../            <-- Resto de visores
+│  │  ├─ qc/           <-- Resultado del control de calidad
+│  │  │  ├─TMAX.RData    <-- Fichero RData con la variable TMAX
+│  │  │  ├─TMAX.html     <-- Reporte de la variable TMAX
+│  │  │  ├─..._reports/  <-- Carpeta con ficheros del reporte
+│  │  │  ├─ ...           <-- Resto de Variables
 ```
 
-Los visores con sus acrónimos son:
-* "amm"  -> AgroMetereolgy Monitor
-   Sistema de información agrometeorológica
-* "attm" -> Attribution Montior
-   Detección y atribución operativas de extremos meteorológicos y climáticos a cambio Climático
-* "ccm"  -> Climatic Change Monitor
-   Sistema de monitorización del cambio climático a partir de indicadores
-* "epm"  -> Extreme Precipitation Monitor
-   Servicio de monitorización y predicción de eventos de precipitación intensa
-* "etm"  -> Extreme Temperature Monitor
-   Servicio de monitorización y predicción de riesgo de olas de calor o frío
-* "fri"  -> Fire Risk Index
-   Servicio de índices y riesgo meteorológico de incendios forestales
-* "sri"  -> Solar Radiation Index
-   Servicio de monitorización y predicción de radiación para energía solar
-* "wind" -> Wind Monitor
-   Servicio de monitorización y predicción de viento para energía eólica
-
+El DAG procesa de golpe todas las variables que pertenecen al mismo grupo o
+tipo. Los tipos son los siguientes:
+* Termo
+* pluvio
+* canmaxpcp
+* humedad
+* presion
+* viento
+* insolacion
+* radiacion

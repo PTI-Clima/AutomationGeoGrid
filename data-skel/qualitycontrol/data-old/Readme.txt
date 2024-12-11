@@ -1,4 +1,4 @@
-# Repositorio de Datos WebArtifact - Versiones anteriores
+# Repositorio de Datos Quality Control - Versiones anteriores
 Directorio con las versiones guardadas como histórico. Como parámetro del
 proceso, o DAG, se puede indicar que se guarde una versión al final del mismo.
 En este caso se creará una copia tal cual del directorio `../data` en esta 
@@ -10,7 +10,7 @@ versiones más fácilmente.
 
 Ejemplo de estructura de carpetas:
 ```
-/.../webartifacts   <-- Raíz
+/.../qualitycontrol   <-- Raíz
 |  ├─ data-old/     <-- Versiones anteriores
 │  │  ├─ data-YYYYMMDD-HHMMSS     <-- Versión sin tag
 │  │  ├─ data-YYYYMMDD-HHMMSS-TAG <-- Versión con tag
