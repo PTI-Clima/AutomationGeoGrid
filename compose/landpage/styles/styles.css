@@ -1,0 +1,276 @@
+html {
+    scroll-behavior: smooth;
+}
+
+a:hover {
+    color: #fff;
+}
+
+.visibleXS {
+    display: block;
+}
+
+.hiddenXS {
+    display: none;
+}
+
+.navbar {
+    background: #FFF;
+    color: #000;
+}
+
+.navbar-contenedor {
+    width: 90% !important;
+    margin: 0px auto;
+}
+
+.navbar-btn {
+    box-shadow: none;
+    outline: none !important;
+    display: block;
+    text-shadow: none;
+    background-color: #2c6d9a;
+    color: #fff !important;
+    border-radius: 50px;
+    border-color: #fff;
+}
+
+.navbar-btn {
+    box-shadow: none;
+    outline: none !important;
+    display: block;
+    text-shadow: none;
+    background-color: #2c6d9a;
+    color: #fff !important;
+    border-radius: 50px;
+    border-color: #fff;
+    /* // margin-bottom: 0.5em; */
+}
+
+.navbar-btn-title {
+    min-width: 180px;
+    border-right: none;
+}
+
+.navbar-btn-split {
+    border-left: none;
+}
+
+.mantenimiento {
+    height: 400px;
+    margin-top: 80px;
+    background-image: url('../img/monitores/default.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.navbar-btn:hover,
+.navbar-btn:focus,
+.navbar-btn:active {
+    background-color: #b5cdde;
+    border-color: #fff;
+}
+
+.navbar-btn:disabled {
+    background-color: #B9B9B9;
+}
+
+.container {
+    color: black !important;
+}
+
+.barLogo a {
+    display: inline-block;
+    color: grey;
+    margin-right: 10px;
+    size: 14px;
+    padding: 10px !important;
+}
+
+.barLogo a:hover {
+    color: #225CA0;
+}
+
+.card-title {
+    min-height: 5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* .card img{
+    height:122px;
+} */
+h5,
+.h5 {
+    font-size: 1.1rem;
+}
+
+.card-text {
+    min-height: 80px;
+}
+
+.contenedor {
+    width: 90% !important;
+    margin-left: 5%;
+    padding-top: 80px;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+.contenedor h1 {
+    color: #fff;
+    text-shadow: 3px 3px #333;
+    font-size: 1.5rem;
+}
+
+.contenedor hr {
+    border-bottom: 3px solid #fff;
+}
+
+/* .header-images img {
+    height: 30px;
+} */
+
+footer {
+    background-color: rgba(255, 255, 255);
+    color: #7a7878;
+    padding-top: 15px;
+    text-align: justify;
+}
+
+footer h5 {
+    font-size: 0.75rem;
+}
+
+.btn-outline-sportsnet {
+    border: 2px solid #ff6201 !important;
+    background-color: transparent !important;
+    color: #ff6201 !important;
+}
+
+.btn-outline-sportsnet:hover {
+    border: 2px solid #ff6201 !important;
+    background-color: #ff6201 !important;
+    color: #fff !important;
+}
+
+.sports-input {
+    border-bottom: 1px solid #ff6201 !important;
+}
+
+#mainmenu a {
+    display: inline-block;
+    width: 100px;
+    text-align: center;
+}
+
+#mainmenu a.active {
+    color: #ff6201 !important;
+}
+
+main {
+    /* background: url('../img/clouds.jpg'); */
+    background: url('../img/sun.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+strong {
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 0px;
+}
+
+h5 {
+    text-transform: none;
+}
+
+.backTopButton {
+    background-color: #ff6201;
+    color: #fff;
+    opacity: 0.6;
+    position: fixed;
+    bottom: 15;
+    right: 15;
+    padding: 20px;
+    display: none;
+    cursor: pointer;
+}
+
+.col-md-9 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.col-12 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+#st_overlay {
+    font-size: 20px;
+    text-shadow: 3px 3px #333;
+    color: #fff;
+}
+
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .contenedor h1 {
+        font-size: 2.5rem;
+    }
+
+    .hiddenVideo {
+        display: inline !important;
+    }
+
+    .contenedor {
+        padding-top: 160px;
+    }
+
+    .mantenimiento {
+        height: 700px;
+    }
+
+    /* .header-images img {
+        height: 40px;
+    } */
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 1200px) {
+    .contenedor {
+        padding-top: 200px;
+    }
+
+    /* .header-images img {
+        height: 60px;
+    } */
+
+    footer h5 {
+        font-size: 1.25rem;
+    }
+
+    .visibleXS {
+        display: none;
+    }
+
+    .hiddenXS {
+        display: block;
+    }
+
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 1600px) {
+    .header-images img {
+        height: 80px;
+    }
+
+    .mantenimiento {
+        height: 1000px;
+    }
+}
