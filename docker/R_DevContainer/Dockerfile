@@ -18,6 +18,10 @@ RUN pwd && mkdir /tmp/hdf5r && cd /tmp/hdf5r && \
 
 
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="ggimage" \
+    Rinstall
+
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="github::lcsc/hdf5r@${HDF5_BRANCH},sf,rworldmap,chron,bit64,unix" \
     Rinstall
 
@@ -40,4 +44,6 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="ymlthis,dplyr,tidyr,ggplot2,gridExtra,caret,knitr,hydroGOF,kableExtra" \
     Rinstall
-    
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="RPostgres,future,abind,stringi,DBI,aws.s3" \
+    Rinstall
