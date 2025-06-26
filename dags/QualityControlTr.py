@@ -15,7 +15,7 @@ from airflow.hooks.base_hook import BaseHook
 
 import os
 from lcsc_common.yaml import readYaml
-from lcsc_common.qc_helper import getQcTrVars,getQcTrMounts,REPO_FILES
+from lcsc_common.qc_helper import getQcTrVars,getQcTrMounts,REPO_FILES,buildQcTrTask
 
 from airflow.utils.email import send_email
 
@@ -75,28 +75,7 @@ with DAG(
 
     conn = BaseHook.get_connection(conn_id=DEFAULT_CREDENTIALS)
     conn_s3 = BaseHook.get_connection(conn_id=DEFAULT_S3_CREDENTIALS)
-    job_qc = DockerOperator(
-        task_id="qc",
-        image="lcsc-r-dataflow:latest",
-        command="Rscript --vanilla ./R/main.R {{ '--trial' if params.trial }} {{ params.var }}",
-        #command="env",
-        mounts=mounts,
-        working_dir="/media/data/qualitycontrol/",
-        auto_remove="success",
-        environment={"DAG_ROOT_PATH":REPO_FILES+"/dags",
-                     "BBDD_HOST":conn.host,
-                     "BBDD_PORT":conn.port,
-                     "BBDD_USER":conn.login,
-                     "BBDD_PASSWORD":conn.password,
-                     "BBDD_DB_NAME":conn.schema,
-                     "S3_BUCKET":conn_s3.schema,
-                     "S3_ENDPOINT":f"{conn_s3.host}:{conn_s3.port}",
-                     "S3_ACCESS_KEY_ID":conn_s3.login,
-                     "S3_SECRET_ACCESS_KEY":conn_s3.password,
-                     },
-        env_file="docker_operator.env",
-        user=os.getuid()
-    )
+    job_qc =buildQcTrTask(dag,"qc",conn,conn_s3)
     
     version = BashOperator(task_id="version_task",
         bash_command="/opt/airflow/dags/lcsc_common/qc_backup.sh {{params.version_tag}}",
