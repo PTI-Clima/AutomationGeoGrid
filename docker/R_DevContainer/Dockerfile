@@ -47,3 +47,6 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="RPostgres,future,abind,stringi,DBI,aws.s3" \
     Rinstall
+RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
+    PACKAGES="automap" \
+    Rinstall
