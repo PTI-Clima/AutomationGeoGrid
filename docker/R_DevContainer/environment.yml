@@ -1,0 +1,30 @@
+name: s2gdi_v2
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pytorch=2.5.1
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.4
+  - numpy
+  - scipy
+  - xarray
+  - netcdf4
+  - dask
+  - pandas
+  - jupyterlab
+  - h5py
+  - zarr
+  - tqdm
+  - scikit-learn
+  - matplotlib
+  - pyproj
+  - pip
+  - pip:
+      - timm
+      - torchmetrics
+      - wandb

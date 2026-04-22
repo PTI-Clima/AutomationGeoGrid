@@ -66,6 +66,7 @@ tr_mounts=[
     Mount(source=MEDIA_FILES+"/geogrid/out",target="/media/data/geogrid/out", type="bind"),
     Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow_rt",target="/media/data/geogrid/data_flow", type="bind"),
     Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow_rt/R",target="/media/data/geogrid/R", type="bind"),
+    Mount(source=AIRFLOW_PROJ_DIR+"/libs/data_flow_rt/python",target="/media/data/geogrid/python", type="bind"),
     Mount(source="/tmp",target="/tmp", type="bind")
     ]
 

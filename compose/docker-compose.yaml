@@ -91,6 +91,8 @@ x-airflow-common:
     - /tmp:/tmp
     - ${MEDIA_FILES:-/media/data}/geogrid:/media/data/geogrid/
     - ${MEDIA_FILES:-/media/data}/qualitycontrol:/media/data/qualitycontrol/
+    - ${MEDIA_FILES:-/media/data}/indices:/media/data/indices/
+    - ${MEDIA_FILES:-/media/data}/webartifacts:/media/data/webartifacts/
   user: "${AIRFLOW_UID:-50000}:0:${DOCKER_GID:-994}"
   group_add:
     - 994
@@ -106,6 +108,7 @@ x-airflow-common:
 services:
   postgres:
     image: postgres:13
+    shm_size: '2gb'
     environment:
       POSTGRES_USER: airflow
       POSTGRES_PASSWORD: airflow
@@ -184,6 +187,10 @@ services:
       # Required to handle warm shutdown of the celery workers properly
       # See https://airflow.apache.org/docs/docker-stack/entrypoint.html#signal-propagation
       DUMB_INIT_SETSID: "0"
+    sysctls:
+      - net.ipv4.tcp_keepalive_time=60
+      - net.ipv4.tcp_keepalive_intvl=10
+      - net.ipv4.tcp_keepalive_probes=6
     restart: unless-stopped
     depends_on:
       <<: *airflow-common-depends-on

@@ -50,3 +50,26 @@ RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
 RUN INSTALL_SYS_REQS="true" PAK_VERSION="auto" \
     PACKAGES="automap" \
     Rinstall
+
+ENV CONDA_DIR=/opt/conda
+ENV PATH=$CONDA_DIR/bin:$PATH
+ 
+# Install Miniconda (x86_64)
+RUN wget --quiet https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh && \
+    bash /tmp/miniconda.sh -b -p $CONDA_DIR && \
+    rm /tmp/miniconda.sh && \
+    conda clean -afy
+ 
+# Accept Terms of Service for all channels non-interactively
+RUN conda config --set channel_priority flexible && \
+    conda tos accept --override-channels -c pytorch && \
+    conda tos accept --override-channels -c conda-forge && \
+    conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
+    conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+ 
+# Create the s2gdi_v2 conda environment
+COPY environment.yml .
+RUN conda env create -f environment.yml && conda clean -afy
+ 
+# Make the conda env's Python available on PATH as a fallback
+ENV PATH=$CONDA_DIR/envs/s2gdi_v2/bin:$PATH
