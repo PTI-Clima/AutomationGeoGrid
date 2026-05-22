@@ -22,7 +22,7 @@ sh scripts/af_compose.sh up -d
 sh scripts/af_add_cred.sh email email_cfg smtpin.csic.es csic_lcsc [paswd]
 sh scripts/af_add_cred.sh generic git_auth github.com [user] [token]
 sh scripts/af_add_user.sh aemet [password] aemet@aemet.es Aemet "User" Viewer
-sh scripts/af_add_bbdd_con.sh bbdd-aemet lisuarte.eead.csic.es 8013 aemet postgres password
-sh scripts/af_add_s3_con.sh s3-aemet lisuarte.eead.csic.es 8000 aemet-tr pAPcpIHn2Agb9cLLKXv5 password
+sh scripts/af_add_bbdd_con.sh bbdd-aemet dana-sc-database 5432 aemet postgres password
+sh scripts/af_add_s3_con.sh s3-aemet dana-frontal 9000 aemet-tr pAPcpIHn2Agb9cLLKXv5 password
 
 ```

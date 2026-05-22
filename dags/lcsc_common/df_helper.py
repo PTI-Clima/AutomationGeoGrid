@@ -94,7 +94,11 @@ def buildDfTrtask(dag, task_id, conn, conn_s3, cpus=None, var=None):
                     "S3_BUCKET":conn_s3.schema,
                     "S3_ENDPOINT":f"{conn_s3.host}:{conn_s3.port}",
                     "S3_ACCESS_KEY_ID":conn_s3.login,
-                    "S3_SECRET_ACCESS_KEY":conn_s3.password,},
+                    "S3_SECRET_ACCESS_KEY":conn_s3.password,
+                    "OPENBLAS_NUM_THREADS": "1",
+                    "OMP_NUM_THREADS": "1",
+                    "MKL_NUM_THREADS": "1",
+                    "BLAS_NUM_THREADS": "1"},
         env_file="docker_operator.env",
         # cpus=getCpu(step,steps[step]), # https://www.jottr.org/2022/12/05/avoid-detectcores/
         # mem_limit=getMem(step,steps[step]),

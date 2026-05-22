@@ -29,6 +29,19 @@ flows = {
     "radiacion": ["ssrd"]
 }
 
+CPU_CONFIG = {
+    "tmax":    27,
+    "tmin":    1,
+    "trange":  27,
+    "pr":      40,
+    "hr":      20,
+    "ws":      1,
+    "ws_cide": 1,
+    "ssrd":    6,
+}
+
+DEFAULT_CPUS = 1 
+
 # Absolute paths because workers may run elsewhere
 output_path = "/media/data"
 base_path = output_path + "/geogrid"
@@ -55,21 +68,21 @@ def copy_nc_files_for_var(var: str, **kwargs):
             print(f"Error copying {src_file}: {e}")
             raise
 
+    vars_to_copy = [var, "tdew"] if var == "hr" else [var]
+
     copied_files = 0
 
-    for root, _, files in os.walk(src):
-        for f in files:
-            if f.endswith(".nc") and (var in f):
-                src_file = os.path.join(root, f)
-
-                # Keep relative folder structure under data_raw
-                rel_path = os.path.relpath(src_file, src)
-                dst_file = os.path.join(dst_root, rel_path)
-
-                #os.makedirs(os.path.dirname(dst_file), exist_ok=True)
-                copy_te(src_file, dst_file)
-                copied_files += 1
-
+    for var in vars_to_copy:
+        copied_files = 0
+        for root, _, files in os.walk(src):
+            for f in files:
+                if f.endswith(".nc") and (var in f):
+                    src_file = os.path.join(root, f)
+                    rel_path = os.path.relpath(src_file, src)
+                    dst_file = os.path.join(dst_root, rel_path)
+                    copy_te(src_file, dst_file)
+                    copied_files += 1
+ 
     print(f"[copy_nc_files_for_var] var='{var}' copied_files={copied_files} -> {dst_root}")
 
 
@@ -226,14 +239,14 @@ with DAG(
                 # Processing task
                 processing_task_id = f"tr_{qc_type}_{var}"
                 processing_task = buildDfTrtask(
-                    dag, processing_task_id, conn, conn_s3, cpus=16, var=var
+                    dag, processing_task_id, conn, conn_s3, cpus=CPU_CONFIG.get(var, DEFAULT_CPUS), var=var
                 )
                 task_qc >> processing_task
 
                 if qc_type == "viento_1":
                     cide_task_id = f"{qc_type}_{var}_cide"
                     cide_task = buildDfTrtask(
-                        dag, cide_task_id, conn, conn_s3, cpus=16, var="ws_cide"
+                        dag, cide_task_id, conn, conn_s3, cpus=CPU_CONFIG.get("ws_cide", DEFAULT_CPUS), var="ws_cide"
                     )
                     processing_task >> cide_task
                     upstream_of_copy = cide_task
